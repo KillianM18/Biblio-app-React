@@ -17,7 +17,7 @@ function Home({ books, onLike, onToggleFavorite }) {
     <main>
       <h1>Bibliothèque</h1>
 
-      <div>
+      <div className="filter-container"> 
         <input 
           type="text" 
           placeholder="Rechercher par titre..." 
@@ -31,7 +31,7 @@ function Home({ books, onLike, onToggleFavorite }) {
         </select>
       </div>
 
-      <div>
+      <div className="books-list"> 
         {filteredBooks.map((book) => (
           <BookCard 
             key={book.id} 

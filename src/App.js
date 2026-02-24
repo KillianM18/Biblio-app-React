@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
+import "./App.css";
 
 function App() {
   const [books, setBooks] = useState(initialBooks);

@@ -8,6 +8,11 @@ import Settings from "./pages/Settings";
 
 function App() {
   const [books, setBooks] = useState(initialBooks);
+  const [darkMode, setDarkMode] = useState(false);
+
+  const toggleTheme = () => {
+    setDarkMode(!darkMode);
+  };
 
   const handleLike = (id) => {
     setBooks(
@@ -34,30 +39,35 @@ function App() {
 
   return (
     <Router>
-      <Navbar />
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <Home
-              books={books}
-              onLike={handleLike}
-              onToggleFavorite={handleToggleFavorite}
-            />
-          }
-        />
-        <Route
-          path="/profile"
-          element={
-            <Profile
-              books={books}
-              onLike={handleLike}
-              onToggleFavorite={handleToggleFavorite}
-            />
-          }
-        />
-        <Route path="/parametres" element={<Settings />} />
-      </Routes>
+      <div className={darkMode ? "app dark-mode" : "app"}>
+        <Navbar />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Home
+                books={books}
+                onLike={handleLike}
+                onToggleFavorite={handleToggleFavorite}
+              />
+            }
+          />
+          <Route
+            path="/profile"
+            element={
+              <Profile
+                books={books}
+                onLike={handleLike}
+                onToggleFavorite={handleToggleFavorite}
+              />
+            }
+          />
+          <Route 
+            path="/parametres" 
+            element={<Settings darkMode={darkMode} onToggleTheme={toggleTheme} />} 
+          />
+        </Routes>
+      </div>
     </Router>
   );
 }

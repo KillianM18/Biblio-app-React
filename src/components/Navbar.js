@@ -4,7 +4,17 @@ import { Link } from 'react-router-dom';
 function Navbar() {
   return (
     <nav>
-      <Link to="/">Accueil</Link> | <Link to="/profile">Profil</Link>
+      <ul>
+        <li>
+          <Link to="/">Accueil</Link>
+        </li>
+        <li>
+          <Link to="/profile">Mon Profil</Link>
+        </li>
+        <li>
+          <Link to="/parametres">Paramètres</Link>
+        </li>
+      </ul>
     </nav>
   );
 }

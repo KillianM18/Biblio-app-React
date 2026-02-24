@@ -17,7 +17,7 @@ function Home({ books, onLike, onToggleFavorite }) {
     <main>
       <h1>Bibliothèque</h1>
 
-      <div style={{ marginBottom: '20px', display: 'flex', gap: '10px' }}>
+      <div>
         <input 
           type="text" 
           placeholder="Rechercher par titre..." 

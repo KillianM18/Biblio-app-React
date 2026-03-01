@@ -9,4 +9,4 @@ const initialBooks = [
   { id: 8, nom: "Fondation", description: "Le déclin d'un empire galactique", genre: "Science-Fiction", like: 75, favorite: false }
 ];
 
-export { initialBooks };
+export default initialBooks;

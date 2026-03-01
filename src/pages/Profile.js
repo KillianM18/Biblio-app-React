@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import BookCard from '../components/BookCard';
+import Filters from '../components/Filters';
 
 function Profile({ books, onLike, onToggleFavorite }) {
   const [searchTerm, setSearchTerm] = useState("");
@@ -9,42 +10,34 @@ function Profile({ books, onLike, onToggleFavorite }) {
     const isFav = book.favorite === true;
     const matchesSearch = book.nom.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesGenre = selectedGenre === "" || book.genre === selectedGenre;
-    
     return isFav && matchesSearch && matchesGenre;
   });
 
-  const genres = ["Fantasy", "Science-Fiction", "Romance", "Policier", "Conte"];
+  const totalFavs = books.filter((b) => b.favorite).length;
 
   return (
     <main>
-      <h1>Mon Profil - Mes Favoris</h1>
-
-      <div className="search-filter">
-        <input 
-          type="text" 
-          placeholder="Chercher dans mes favoris..." 
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
-
-        <select value={selectedGenre} onChange={(e) => setSelectedGenre(e.target.value)}>
-          <option value="">Tous les genres</option>
-          {genres.map(g => <option key={g} value={g}>{g}</option>)}
-        </select>
+      <div className="page-header">
+        <h1>Mes <span>Favoris</span></h1>
+        <p>{totalFavs} livre{totalFavs !== 1 ? 's' : ''} dans votre collection</p>
       </div>
+
+      <Filters searchTerm={searchTerm} onSearchChange={setSearchTerm} selectedGenre={selectedGenre} onGenreChange={setSelectedGenre} placeholder="Rechercher dans mes favoris…"/>
 
       <div className="books-list">
         {favoriteBooks.length > 0 ? (
-          favoriteBooks.map((book) => (
-            <BookCard 
-              key={book.id} 
-              book={book} 
-              onLike={onLike} 
-              onToggleFavorite={onToggleFavorite}
-            />
+          favoriteBooks.map((book, i) => (
+            <div key={book.id} style={{ animationDelay: `${i * 0.06}s` }}>
+              <BookCard book={book} onLike={onLike} onToggleFavorite={onToggleFavorite} />
+            </div>
           ))
         ) : (
-          <p>Aucun livre favori trouvé.</p>
+          <div className="empty-state">
+            <div className="empty-icon">☆</div>
+            <p>
+              {totalFavs === 0 ? "Vous n'avez pas encore de favoris. Explorez la bibliothèque !" : "Aucun favori ne correspond à votre recherche."}
+            </p>
+          </div>
         )}
       </div>
     </main>

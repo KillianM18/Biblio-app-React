@@ -3,12 +3,21 @@ import React from 'react';
 function Settings({ darkMode, onToggleTheme }) {
   return (
     <main>
-      <h1>Paramètres</h1>
-      <div style={{ marginTop: '20px' }}>
-        <p>Thème actuel : <strong>{darkMode ? "Sombre" : "Clair"}</strong></p>
-        <button onClick={onToggleTheme}>
-          Passer au mode {darkMode ? "Clair" : "Sombre"}
-        </button>
+      <div className="page-header">
+        <h1><span>Paramètres</span></h1>
+        <p>Personnalisez votre expérience de lecture</p>
+      </div>
+
+      <div className="settings-container">
+        <div className="settings-card">
+          <div>
+            <div className="settings-label">Thème actuel</div>
+            <div className="settings-value">{darkMode ? "Sombre" : "Clair"}</div>
+          </div>
+          <button className="btn-theme" onClick={onToggleTheme}>
+            {darkMode ? "☀ Mode Clair" : "☽ Mode Sombre"}
+          </button>
+        </div>
       </div>
     </main>
   );
